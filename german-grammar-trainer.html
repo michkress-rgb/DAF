@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Grammar Master - IGCSE Trainer</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .login-screen {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            margin: 100px auto;
+            text-align: center;
+        }
+
+        .login-screen h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .login-screen p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .login-screen input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .login-screen input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-name {
+            font-size: 1.2em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .topic-btn {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .topic-btn:hover {
+            background: #e8f0fe;
+            border-color: #667eea;
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .topic-btn.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .topic-btn .check {
+            float: right;
+            color: #4caf50;
+        }
+
+        .exercise-area {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 500px;
+        }
+
+        .exercise-header {
+            margin-bottom: 30px;
+        }
+
+        .exercise-header h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .exercise-header p {
+            color: #666;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option-btn.selected {
+            border-color: #667eea;
+            background: #e8f0fe;
+        }
+
+        .option-btn.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+
+        .option-btn.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+
+        .input-answer {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .input-answer:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .drag-drop-area {
+            min-height: 100px;
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .drag-drop-area.over {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .word-chip {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            margin: 5px;
+            cursor: move;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .word-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .word-chip.dragging {
+            opacity: 0.5;
+        }
+
+        .feedback {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 5px solid #4caf50;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 5px solid #f44336;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-secondary {
+            background: #9fa8da;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #7986cb;
+            transform: translateY(-2px);
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .score-display h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        .explanation-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .explanation-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .explanation-box p {
+            color: #856404;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Exercise data for different topics
+        const exerciseData = {
+            cases: {
+                title: "Identifying Cases",
+                description: "Learn to identify Nominative, Accusative, Dative, and Genitive cases",
+                exercises: [
+                    {
+                        question: "Identify the case of the underlined word: Der Mann gibt dem Kind einen Apfel.",
+                        underlined: "dem Kind",
+                        options: ["Nominative", "Accusative", "Dative", "Genitive"],
+                        correct: 2,
+                        explanation: "After 'geben', the indirect object takes the Dative case. 'dem Kind' is the indirect object (to whom?)."
+                    },
+                    {
+                        question: "What case is 'des Vaters' in: Das Auto des Vaters ist neu.",
+                        underlined: "des Vaters",
+                        options: ["Nominative", "Accusative", "Dative", "Genitive"],
+                        correct: 3,
+                        explanation: "The Genitive case shows possession. 'des Vaters' means 'of the father' (the father's)."
+                    },
+                    {
+                        question: "Identify the case: Ich sehe den Hund.",
+                        underlined: "den Hund",
+                        options: ["Nominative", "Accusative", "Dative", "Genitive"],
+                        correct: 1,
+                        explanation: "'sehen' takes a direct object in the Accusative case. 'den Hund' is the direct object (what do I see?)."
+                    },
+                    {
+                        question: "What case is 'die Frau' in: Die Frau liest ein Buch.",
+                        underlined: "die Frau",
+                        options: ["Nominative", "Accusative", "Dative", "Genitive"],
+                        correct: 0,
+                        explanation: "The subject of the sentence is always in the Nominative case. 'Die Frau' is the subject (who is reading?)."
+                    },
+                    {
+                        question: "Identify the case: Wir helfen der Lehrerin.",
+                        underlined: "der Lehrerin",
+                        options: ["Nominative", "Accusative", "Dative", "Genitive"],
+                        correct: 2,
+                        explanation: "'helfen' always takes the Dative case. 'der Lehrerin' is the indirect object (to whom do we help?)."
+                    }
+                ]
+            },
+            caseEndings: {
+                title: "Case Endings",
+                description: "Master the correct case endings for articles and adjectives",
+                exercises: [
+                    {
+                        question: "Fill in the correct article: Ich gebe ____ Mann das Buch. (the - Dative)",
+                        type: "input",
+                        correct: ["dem", "DEM"],
+                        explanation: "Dative masculine article is 'dem'. The verb 'geben' requires Dative for the indirect object."
+                    },
+                    {
+                        question: "Complete: Das ist die Tasche ____ Frau. (of the - Genitive)",
+                        type: "input",
+                        correct: ["der", "DER"],
+                        explanation: "Genitive feminine article is 'der'. Genitive shows possession (the woman's bag)."
+                    },
+                    {
+                        question: "Fill in: Ich sehe ____ schönen Garten. (the - Accusative)",
+                        type: "input",
+                        correct: ["den", "DEN"],
+                        explanation: "Accusative masculine article is 'den'. 'sehen' takes Accusative for direct objects. The adjective ending is -en after the definite article."
+                    },
+                    {
+                        question: "Complete: Mit ____ neuen Auto fahren wir. (the - Dative)",
+                        type: "input",
+                        correct: ["dem", "DEM"],
+                        explanation: "Dative neuter article is 'dem'. 'mit' is a Dative preposition. The adjective ending is -en."
+                    },
+                    {
+                        question: "Fill in: Trotz ____ schlechten Wetters gehen wir spazieren. (the - Genitive)",
+                        type: "input",
+                        correct: ["des", "DES"],
+                        explanation: "Genitive neuter article is 'des'. 'trotz' is a Genitive preposition. The adjective ending is -en."
+                    }
+                ]
+            },
+            comparatives: {
+                title: "Comparatives & Superlatives",
+                description: "Learn how to form and use comparative and superlative adjectives",
+                exercises: [
+                    {
+                        question: "What is the comparative form of 'groß' (big)?",
+                        options: ["größer", "großer", "am größten", "großesten"],
+                        correct: 0,
+                        explanation: "The comparative of 'groß' is 'größer'. Note the umlaut (ä) is added to the vowel."
+                    },
+                    {
+                        question: "What is the superlative form of 'schnell' (fast)?",
+                        options: ["schneller", "am schnellsten", "schnellster", "am schneller"],
+                        correct: 1,
+                        explanation: "The superlative of 'schnell' is 'am schnellsten'. Use 'am...sten' for adverbial superlatives."
+                    },
+                    {
+                        question: "Choose the correct form: Dieses Haus ist ____ als jenes. (expensive)",
+                        options: ["teuer", "teurer", "am teuersten", "teuresten"],
+                        correct: 1,
+                        explanation: "For comparisons with 'als', use the comparative form. 'teurer' is the comparative of 'teuer'."
+                    },
+                    {
+                        question: "What is the comparative of 'gut' (good)?",
+                        options: ["guter", "besser", "am besten", "gutest"],
+                        correct: 1,
+                        explanation: "'gut' is irregular. Its comparative form is 'besser', not 'guter'."
+                    },
+                    {
+                        question: "Complete: Er ist ____ Schüler in der Klasse. (the best)",
+                        options: ["der guter", "der bessere", "der beste", "am besten"],
+                        correct: 2,
+                        explanation: "With a definite article before a noun, use 'der beste'. The superlative takes the ending -e here."
+                    }
+                ]
+            },
+            verbParts: {
+                title: "Verb Principal Parts",
+                description: "Master the three principal parts: Infinitive, Simple Past, Past Participle",
+                exercises: [
+                    {
+                        question: "What are the principal parts of 'gehen' (to go)?",
+                        options: [
+                            "gehen - ging - gegangen",
+                            "gehen - gehte - gegeht",
+                            "gehen - geht - gegangen",
+                            "gehen - ginge - gegehen"
+                        ],
+                        correct: 0,
+                        explanation: "'gehen' is a strong verb: gehen (infinitive) - ging (simple past) - gegangen (past participle)."
+                    },
+                    {
+                        question: "What is the past participle of 'sprechen' (to speak)?",
+                        options: ["gesprecht", "gesprochen", "gesprechen", "gesprachen"],
+                        correct: 1,
+                        explanation: "'sprechen' is a strong verb with vowel change. The past participle is 'gesprochen'."
+                    },
+                    {
+                        question: "What are the principal parts of 'machen' (to make/do)?",
+                        options: [
+                            "machen - machte - gemacht",
+                            "machen - mochte - gemocht",
+                            "machen - machte - gemachen",
+                            "machen - mache - gemacht"
+                        ],
+                        correct: 0,
+                        explanation: "'machen' is a weak verb with regular forms: machen - machte - gemacht."
+                    },
+                    {
+                        question: "What is the simple past of 'sein' (to be) for 'ich'?",
+                        options: ["bin", "war", "gewesen", "sei"],
+                        correct: 1,
+                        explanation: "'sein' is highly irregular. The simple past for 'ich' is 'war'."
+                    },
+                    {
+                        question: "What are the principal parts of 'nehmen' (to take)?",
+                        options: [
+                            "nehmen - nehmte - genehmt",
+                            "nehmen - nahm - genommen",
+                            "nehmen - nimmt - genommen",
+                            "nehmen - nahm - genehmt"
+                        ],
+                        correct: 1,
+                        explanation: "'nehmen' is a strong verb: nehmen - nahm - genommen."
+                    }
+                ]
+            },
+            sentenceOrder: {
+                title: "Sentence Order",
+                description: "Arrange words in the correct German sentence order",
+                type: "dragdrop",
+                exercises: [
+                    {
+                        question: "Arrange these words in correct order:",
+                        words: ["Ich", "morgen", "nach", "Berlin", "fahre"],
+                        correct: ["Ich", "fahre", "morgen", "nach", "Berlin"],
+                        explanation: "In German main clauses: Subject - Verb - Time - Place. 'Ich fahre morgen nach Berlin.'"
+                    },
+                    {
+                        question: "Put these words in the correct order:",
+                        words: ["hat", "Er", "das", "Buch", "gelesen", "gestern"],
+                        correct: ["Er", "hat", "gestern", "das", "Buch", "gelesen"],
+                        explanation: "Perfect tense: Subject - Auxiliary - Time - Object - Past Participle. 'Er hat gestern das Buch gelesen.'"
+                    },
+                    {
+                        question: "Arrange correctly:",
+                        words: ["weil", "ich", "bin", "müde"],
+                        correct: ["weil", "ich", "müde", "bin"],
+                        explanation: "Subordinate clauses: Conjunction - Subject - Other elements - Verb at end. 'weil ich müde bin'"
+                    },
+                    {
+                        question: "Put in correct order:",
+                        words: ["Gestern", "ich", "bin", "ins", "Kino", "gegangen"],
+                        correct: ["Gestern", "bin", "ich", "ins", "Kino", "gegangen"],
+                        explanation: "When sentence starts with time: Time - Verb - Subject - Other - Past Participle. 'Gestern bin ich ins Kino gegangen.'"
+                    },
+                    {
+                        question: "Arrange these words:",
+                        words: ["können", "Sie", "mir", "helfen", "Bitte"],
+                        correct: ["Bitte", "können", "Sie", "mir", "helfen"],
+                        explanation: "Question form: (Polite word) - Modal verb - Subject - Object - Infinitive. 'Bitte können Sie mir helfen?'"
+                    }
+                ]
+            },
+            errorFinding: {
+                title: "Find the Error",
+                description: "Identify and correct grammatical errors",
+                exercises: [
+                    {
+                        question: "Find the error: Ich gebe den Mann ein Buch.",
+                        options: [
+                            "Should be 'dem Mann' (Dative)",
+                            "Should be 'einen Buch'",
+                            "Should be 'der Mann'",
+                            "No error"
+                        ],
+                        correct: 0,
+                        explanation: "'geben' requires Dative for indirect objects. It should be 'dem Mann', not 'den Mann' (Accusative)."
+                    },
+                    {
+                        question: "Find the error: Wir sind nach Hause gegangen gestern.",
+                        options: [
+                            "Should be 'sind gewesen'",
+                            "Time should come before past participle: 'gestern nach Hause gegangen'",
+                            "Should be 'zu Hause'",
+                            "No error"
+                        ],
+                        correct: 1,
+                        explanation: "Time expressions typically come before the past participle: 'Wir sind gestern nach Hause gegangen.'"
+                    },
+                    {
+                        question: "Find the error: Das Auto von meiner Vater ist blau.",
+                        options: [
+                            "Should be 'meines Vaters' (Genitive)",
+                            "Should be 'meinem Vater'",
+                            "Should be 'Auto ist von'",
+                            "No error"
+                        ],
+                        correct: 0,
+                        explanation: "To show possession, use Genitive: 'Das Auto meines Vaters'. The 'von' construction is also possible but requires Dative: 'von meinem Vater'."
+                    },
+                    {
+                        question: "Find the error: Ich möchte ein größer Haus kaufen.",
+                        options: [
+                            "Should be 'größeres' (correct adjective ending)",
+                            "Should be 'am größten'",
+                            "Should be 'großes'",
+                            "No error"
+                        ],
+                        correct: 0,
+                        explanation: "After 'ein' (Accusative neuter), the adjective needs -es ending: 'ein größeres Haus'."
+                    },
+                    {
+                        question: "Find the error: Er sagt, dass er kommt morgen.",
+                        options: [
+                            "Should be 'dass morgen er kommt'",
+                            "Should be 'dass er morgen kommt' (verb at end)",
+                            "Should be 'wenn er kommt'",
+                            "No error"
+                        ],
+                        correct: 1,
+                        explanation: "In subordinate clauses (with 'dass'), the verb goes to the end: 'dass er morgen kommt'."
+                    }
+                ]
+            }
+        };
+
+        function App() {
+            const [user, setUser] = useState(null);
+            const [username, setUsername] = useState("");
+            const [currentTopic, setCurrentTopic] = useState("cases");
+            const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
+            const [userAnswer, setUserAnswer] = useState(null);
+            const [showFeedback, setShowFeedback] = useState(false);
+            const [score, setScore] = useState(0);
+            const [topicScores, setTopicScores] = useState({});
+            const [inputValue, setInputValue] = useState("");
+            const [draggedWords, setDraggedWords] = useState([]);
+            const [availableWords, setAvailableWords] = useState([]);
+            const [draggingIndex, setDraggingIndex] = useState(null);
+
+            useEffect(() => {
+                if (currentTopic === "sentenceOrder" && exerciseData[currentTopic]) {
+                    const exercise = exerciseData[currentTopic].exercises[currentExerciseIndex];
+                    setAvailableWords([...exercise.words].sort(() => Math.random() - 0.5));
+                    setDraggedWords([]);
+                }
+            }, [currentTopic, currentExerciseIndex]);
+
+            const handleLogin = () => {
+                if (username.trim()) {
+                    setUser({
+                        name: username,
+                        level: 1,
+                        totalScore: 0,
+                        exercisesCompleted: 0
+                    });
+                }
+            };
+
+            const handleLogout = () => {
+                setUser(null);
+                setUsername("");
+                setCurrentTopic("cases");
+                setCurrentExerciseIndex(0);
+                setScore(0);
+                setTopicScores({});
+            };
+
+            const handleAnswer = (answerIndex) => {
+                if (showFeedback) return;
+                
+                const exercise = exerciseData[currentTopic].exercises[currentExerciseIndex];
+                const isCorrect = exercise.correct === answerIndex;
+                
+                setUserAnswer(answerIndex);
+                setShowFeedback(true);
+                
+                if (isCorrect) {
+                    const newScore = score + 10;
+                    setScore(newScore);
+                    setTopicScores({
+                        ...topicScores,
+                        [currentTopic]: (topicScores[currentTopic] || 0) + 1
+                    });
+                    
+                    setUser({
+                        ...user,
+                        totalScore: user.totalScore + 10,
+                        exercisesCompleted: user.exercisesCompleted + 1,
+                        level: Math.floor(newScore / 100) + 1
+                    });
+                }
+            };
+
+            const handleInputSubmit = () => {
+                if (showFeedback) return;
+                
+                const exercise = exerciseData[currentTopic].exercises[currentExerciseIndex];
+                const isCorrect = exercise.correct.some(ans => 
+                    ans.toLowerCase() === inputValue.trim().toLowerCase()
+                );
+                
+                setShowFeedback(true);
+                
+                if (isCorrect) {
+                    const newScore = score + 10;
+                    setScore(newScore);
+                    setTopicScores({
+                        ...topicScores,
+                        [currentTopic]: (topicScores[currentTopic] || 0) + 1
+                    });
+                    
+                    setUser({
+                        ...user,
+                        totalScore: user.totalScore + 10,
+                        exercisesCompleted: user.exercisesCompleted + 1,
+                        level: Math.floor(newScore / 100) + 1
+                    });
+                }
+            };
+
+            const checkDragDropAnswer = () => {
+                if (showFeedback) return;
+                
+                const exercise = exerciseData[currentTopic].exercises[currentExerciseIndex];
+                const isCorrect = JSON.stringify(draggedWords) === JSON.stringify(exercise.correct);
+                
+                setShowFeedback(true);
+                
+                if (isCorrect) {
+                    const newScore = score + 10;
+                    setScore(newScore);
+                    setTopicScores({
+                        ...topicScores,
+                        [currentTopic]: (topicScores[currentTopic] || 0) + 1
+                    });
+                    
+                    setUser({
+                        ...user,
+                        totalScore: user.totalScore + 10,
+                        exercisesCompleted: user.exercisesCompleted + 1,
+                        level: Math.floor(newScore / 100) + 1
+                    });
+                }
+            };
+
+            const handleNext = () => {
+                const topicData = exerciseData[currentTopic];
+                if (currentExerciseIndex < topicData.exercises.length - 1) {
+                    setCurrentExerciseIndex(currentExerciseIndex + 1);
+                } else {
+                    setCurrentExerciseIndex(0);
+                }
+                setUserAnswer(null);
+                setShowFeedback(false);
+                setInputValue("");
+                setDraggedWords([]);
+            };
+
+            const handleTopicChange = (topic) => {
+                setCurrentTopic(topic);
+                setCurrentExerciseIndex(0);
+                setUserAnswer(null);
+                setShowFeedback(false);
+                setInputValue("");
+                setDraggedWords([]);
+            };
+
+            const addWordToSentence = (word, fromAvailable = true) => {
+                if (fromAvailable) {
+                    setDraggedWords([...draggedWords, word]);
+                    setAvailableWords(availableWords.filter((w, i) => 
+                        i !== availableWords.indexOf(word)
+                    ));
+                }
+            };
+
+            const removeWordFromSentence = (index) => {
+                const word = draggedWords[index];
+                setAvailableWords([...availableWords, word]);
+                setDraggedWords(draggedWords.filter((_, i) => i !== index));
+            };
+
+            const generateProgressReport = () => {
+                const report = `
+GERMAN GRAMMAR MASTER - Progress Report
+========================================
+Student: ${user.name}
+Date: ${new Date().toLocaleDateString()}
+Level: ${user.level}
+Total Score: ${user.totalScore}
+Exercises Completed: ${user.exercisesCompleted}
+
+Topic Performance:
+${Object.entries(topicScores).map(([topic, score]) => 
+    `- ${exerciseData[topic].title}: ${score} exercises mastered`
+).join('\n')}
+
+Keep up the excellent work!
+                `;
+                
+                const blob = new Blob([report], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${user.name}_Progress_Report.txt`;
+                a.click();
+            };
+
+            const emailProgressReport = () => {
+                const subject = encodeURIComponent(`Progress Report - ${user.name}`);
+                const body = encodeURIComponent(`
+Student: ${user.name}
+Level: ${user.level}
+Total Score: ${user.totalScore}
+Exercises Completed: ${user.exercisesCompleted}
+
+Topic Performance:
+${Object.entries(topicScores).map(([topic, score]) => 
+    `${exerciseData[topic].title}: ${score} exercises`
+).join('\n')}
+                `);
+                
+                window.location.href = `mailto:teacher@school.com?subject=${subject}&body=${body}`;
+            };
+
+            if (!user) {
+                return (
+                    <div className="login-screen">
+                        <h1>🎓 German Grammar Master</h1>
+                        <p>IGCSE Levels 9-10</p>
+                        <input
+                            type="text"
+                            placeholder="Enter your username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
+                        />
+                        <button className="btn" onClick={handleLogin}>
+                            Start Learning
+                        </button>
+                    </div>
+                );
+            }
+
+            const topicData = exerciseData[currentTopic];
+            const exercise = topicData.exercises[currentExerciseIndex];
+            const progress = ((user.exercisesCompleted % 10) / 10) * 100;
+
+            return (
+                <div className="app-container">
+                    <div className="header">
+                        <div className="user-info">
+                            <div className="user-name">👤 {user.name}</div>
+                            <div className="level-badge">⭐ Level {user.level}</div>
+                        </div>
+                        <div className="progress-bar-container">
+                            <div className="progress-label">
+                                Next Level Progress: {user.exercisesCompleted % 10}/10 exercises
+                            </div>
+                            <div className="progress-bar">
+                                <div className="progress-fill" style={{width: `${progress}%`}}>
+                                    {progress > 0 && `${Math.round(progress)}%`}
+                                </div>
+                            </div>
+                        </div>
+                        <button className="logout-btn" onClick={handleLogout}>Logout</button>
+                    </div>
+
+                    <div className="stats-grid">
+                        <div className="stat-card">
+                            <div className="stat-label">Total Score</div>
+                            <div className="stat-value">{user.totalScore}</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-label">Exercises Done</div>
+                            <div className="stat-value">{user.exercisesCompleted}</div>
+                        </div>
+                        <div className="stat-card">
+                            <div className="stat-label">Current Streak</div>
+                            <div className="stat-value">{topicScores[currentTopic] || 0} 🔥</div>
+                        </div>
+                    </div>
+
+                    <div className="main-content">
+                        <div className="sidebar">
+                            <h3>📚 Topics</h3>
+                            {Object.entries(exerciseData).map(([key, data]) => (
+                                <button
+                                    key={key}
+                                    className={`topic-btn ${currentTopic === key ? 'active' : ''}`}
+                                    onClick={() => handleTopicChange(key)}
+                                >
+                                    {data.title}
+                                    {topicScores[key] > 0 && <span className="check">✓</span>}
+                                </button>
+                            ))}
+                            
+                            <div style={{marginTop: '30px', paddingTop: '20px', borderTop: '2px solid #e0e0e0'}}>
+                                <h3 style={{marginBottom: '15px'}}>📊 Reports</h3>
+                                <button className="btn-secondary btn-small" onClick={generateProgressReport} style={{width: '100%', marginBottom: '10px'}}>
+                                    Download Report
+                                </button>
+                                <button className="btn-secondary btn-small" onClick={emailProgressReport} style={{width: '100%'}}>
+                                    Email to Teacher
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="exercise-area">
+                            <div className="exercise-header">
+                                <h2>{topicData.title}</h2>
+                                <p>{topicData.description}</p>
+                                <p style={{color: '#667eea', fontWeight: 'bold', marginTop: '10px'}}>
+                                    Exercise {currentExerciseIndex + 1} of {topicData.exercises.length}
+                                </p>
+                            </div>
+
+                            <div className="question-card">
+                                <div className="question-text">{exercise.question}</div>
+
+                                {currentTopic === "sentenceOrder" ? (
+                                    <>
+                                        <div className="drag-drop-area" style={{marginBottom: '20px', minHeight: '80px', background: '#f0f4ff'}}>
+                                            <div style={{color: '#666', marginBottom: '10px', fontSize: '0.9em'}}>
+                                                Your sentence (click words to remove):
+                                            </div>
+                                            {draggedWords.length === 0 ? (
+                                                <div style={{color: '#999', fontStyle: 'italic'}}>
+                                                    Click words below to build your sentence
+                                                </div>
+                                            ) : (
+                                                draggedWords.map((word, index) => (
+                                                    <span
+                                                        key={index}
+                                                        className="word-chip"
+                                                        onClick={() => removeWordFromSentence(index)}
+                                                        style={{cursor: 'pointer'}}
+                                                    >
+                                                        {word}
+                                                    </span>
+                                                ))
+                                            )}
+                                        </div>
+
+                                        <div className="drag-drop-area">
+                                            <div style={{color: '#666', marginBottom: '10px', fontSize: '0.9em'}}>
+                                                Available words (click to add):
+                                            </div>
+                                            {availableWords.map((word, index) => (
+                                                <span
+                                                    key={index}
+                                                    className="word-chip"
+                                                    onClick={() => addWordToSentence(word)}
+                                                    style={{cursor: 'pointer', background: '#9fa8da'}}
+                                                >
+                                                    {word}
+                                                </span>
+                                            ))}
+                                        </div>
+
+                                        <div className="button-group">
+                                            <button 
+                                                className="btn" 
+                                                onClick={checkDragDropAnswer}
+                                                disabled={showFeedback || draggedWords.length === 0}
+                                            >
+                                                Check Answer
+                                            </button>
+                                        </div>
+                                    </>
+                                ) : exercise.type === "input" ? (
+                                    <>
+                                        <input
+                                            type="text"
+                                            className="input-answer"
+                                            placeholder="Type your answer here..."
+                                            value={inputValue}
+                                            onChange={(e) => setInputValue(e.target.value)}
+                                            onKeyPress={(e) => e.key === 'Enter' && handleInputSubmit()}
+                                            disabled={showFeedback}
+                                        />
+                                        <div className="button-group">
+                                            <button 
+                                                className="btn" 
+                                                onClick={handleInputSubmit}
+                                                disabled={showFeedback || !inputValue.trim()}
+                                            >
+                                                Check Answer
+                                            </button>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="options">
+                                        {exercise.options.map((option, index) => (
+                                            <button
+                                                key={index}
+                                                className={`option-btn ${
+                                                    userAnswer === index ? 'selected' : ''
+                                                } ${
+                                                    showFeedback && index === exercise.correct ? 'correct' : ''
+                                                } ${
+                                                    showFeedback && userAnswer === index && index !== exercise.correct ? 'incorrect' : ''
+                                                }`}
+                                                onClick={() => handleAnswer(index)}
+                                                disabled={showFeedback}
+                                            >
+                                                {option}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {showFeedback && (
+                                    <>
+                                        <div className={`feedback ${
+                                            (exercise.type === "input" 
+                                                ? exercise.correct.some(ans => ans.toLowerCase() === inputValue.trim().toLowerCase())
+                                                : currentTopic === "sentenceOrder"
+                                                    ? JSON.stringify(draggedWords) === JSON.stringify(exercise.correct)
+                                                    : userAnswer === exercise.correct
+                                            ) ? 'correct' : 'incorrect'
+                                        }`}>
+                                            {(exercise.type === "input" 
+                                                ? exercise.correct.some(ans => ans.toLowerCase() === inputValue.trim().toLowerCase())
+                                                : currentTopic === "sentenceOrder"
+                                                    ? JSON.stringify(draggedWords) === JSON.stringify(exercise.correct)
+                                                    : userAnswer === exercise.correct
+                                            ) 
+                                                ? '🎉 Excellent! That\'s correct!' 
+                                                : '❌ Not quite right. Review the explanation below.'}
+                                        </div>
+
+                                        <div className="explanation-box">
+                                            <h4>💡 Explanation</h4>
+                                            <p>{exercise.explanation}</p>
+                                            {currentTopic === "sentenceOrder" && (
+                                                <p style={{marginTop: '10px', fontWeight: 'bold'}}>
+                                                    Correct answer: {exercise.correct.join(' ')}
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <div className="button-group">
+                                            <button className="btn" onClick={handleNext}>
+                                                Next Exercise →
+                                            </button>
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
